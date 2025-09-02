@@ -11,19 +11,32 @@ export function FixedTable() {
   const tableRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const handleTableScroll = () => {
       if (headerRef.current && tableRef.current) {
         headerRef.current.scrollLeft = tableRef.current.scrollLeft;
       }
     };
 
+    const handleHeaderScroll = () => {
+      if (headerRef.current && tableRef.current) {
+        tableRef.current.scrollLeft = headerRef.current.scrollLeft;
+      }
+    };
+
     if (tableRef.current) {
-      tableRef.current.addEventListener("scroll", handleScroll);
+      tableRef.current.addEventListener("scroll", handleTableScroll);
+    }
+
+    if (headerRef.current) {
+      headerRef.current.addEventListener("scroll", handleHeaderScroll);
     }
 
     return () => {
       if (tableRef.current) {
-        tableRef.current.removeEventListener("scroll", handleScroll);
+        tableRef.current.removeEventListener("scroll", handleTableScroll);
+      }
+      if (headerRef.current) {
+        headerRef.current.removeEventListener("scroll", handleHeaderScroll);
       }
     };
   }, []);
