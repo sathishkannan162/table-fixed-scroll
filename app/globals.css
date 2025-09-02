@@ -134,6 +134,7 @@
   }
 } */
 
+/* utility for making table elements to become div */
 @utility block-table {
   table,
   thead,

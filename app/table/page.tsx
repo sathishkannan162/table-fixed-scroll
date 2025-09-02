@@ -13,6 +13,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { dummyTableData } from "@/lib/data/dummyTableData";
 
 export default function Page() {
   return (
@@ -47,15 +48,60 @@ export default function Page() {
                 />
               </div>
               <div>Fixed header table</div>
-              <div className="">
-                <table>
-                  <thead>
-                    <tr>
-                      <th></th>
-                    </tr>
-                  </thead>
-                </table>
-              </div>
+            </div>
+            <div className="overflow-x-auto block-table">
+              <table className="min-w-full bg-white border-collapse border border-gray-300">
+                <thead className="">
+                  <tr className="flex">
+                    {Array.from({ length: 20 }, (_, i) => (
+                      <th
+                        key={i}
+                        className="border border-gray-300 px-4 py-2 bg-gray-50 text-left"
+                      >
+                        Column {i + 1}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dummyTableData.map((row) => {
+                    const columns = [
+                      "column1",
+                      "column2",
+                      "column3",
+                      "column4",
+                      "column5",
+                      "column6",
+                      "column7",
+                      "column8",
+                      "column9",
+                      "column10",
+                      "column11",
+                      "column12",
+                      "column13",
+                      "column14",
+                      "column15",
+                      "column16",
+                      "column17",
+                      "column18",
+                      "column19",
+                      "column20",
+                    ];
+                    return (
+                      <tr key={row.id}>
+                        {columns.map((col, index) => (
+                          <td
+                            key={index}
+                            className="border border-gray-300 px-4 py-2"
+                          >
+                            {row[col as keyof typeof row]}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
         </SidebarInset>
