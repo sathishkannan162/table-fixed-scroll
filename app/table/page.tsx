@@ -7,13 +7,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { dummyTableData } from "@/lib/data/dummyTableData";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { FixedTable } from "./fixed-table";
 
 export default function Page() {
   return (
@@ -37,73 +32,8 @@ export default function Page() {
       </header>
       <SidebarProvider className="">
         <AppSidebar />
-        <div className=" px-4 bg-gray-100 w-[calc(100%-255px)] h-[1800px]">
-          <div className="flex gap-2 bg-gray-200 sticky top-16 w-full z-10">
-            <div className="flex  items-center">
-              <SidebarTrigger className="-ml-1" />
-              <Separator
-                orientation="vertical"
-                className="mr-2 data-[orientation=vertical]:h-4"
-              />
-            </div>
-            <div>Fixed header table</div>
-          </div>
-          <div className="overflow-x-auto block-table">
-            <table className="bg-white border-collapse border border-gray-300">
-              <thead className="">
-                <tr className="flex">
-                  {Array.from({ length: 20 }, (_, i) => (
-                    <th
-                      key={i}
-                      className="border-y first:border-r border-gray-300 py-2 bg-gray-50 first:pl-4  first:w-[180px] w-[120px] shrink-0 first:text-left text-right"
-                    >
-                      Column {i + 1}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {dummyTableData.map((row, index) => {
-                  const columns = [
-                    "column1",
-                    "column2",
-                    "column3",
-                    "column4",
-                    "column5",
-                    "column6",
-                    "column7",
-                    "column8",
-                    "column9",
-                    "column10",
-                    "column11",
-                    "column12",
-                    "column13",
-                    "column14",
-                    "column15",
-                    "column16",
-                    "column17",
-                    "column18",
-                    "column19",
-                    "column20",
-                  ];
-                  return (
-                    <tr key={index} className="flex">
-                      {columns.map((col, index) => (
-                        <td
-                          key={index}
-                          className="border-b first:border-r border-gray-300 py-2 bg-gray-50 first:pl-4  first:w-[180px] w-[120px] shrink-0 first:text-left text-right"
-                        >
-                          {row[col as keyof typeof row]}
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <SidebarInset></SidebarInset>
+
+        <FixedTable />
       </SidebarProvider>
     </div>
   );
