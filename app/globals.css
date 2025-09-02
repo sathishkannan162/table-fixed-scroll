@@ -134,3 +134,7 @@
     }
   }
 }
+
+@utility no-scroll {
+  scrollbar-width: none !important;
+}

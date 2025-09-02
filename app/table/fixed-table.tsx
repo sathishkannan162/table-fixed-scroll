@@ -24,8 +24,10 @@ export function FixedTable() {
         </div>
         <div>Fixed header table</div>
       </div>
+      <div className="h-20"></div>
 
-      <div className="sticky z-20 top-[92px] font-bold">
+      {/*Fixed Header */}
+      <div className="sticky z-20 top-[92px] font-bold overflow-x-auto w-full no-scroll">
         <div className="flex">
           {Array.from({ length: 20 }, (_, i) => (
             <div
@@ -39,7 +41,7 @@ export function FixedTable() {
       </div>
       <div className="overflow-x-auto block-table">
         <table className="bg-white   border-gray-300">
-          <thead className="">
+          <thead className="sr-only">
             <tr className="flex">
               {Array.from({ length: 20 }, (_, i) => (
                 <th
