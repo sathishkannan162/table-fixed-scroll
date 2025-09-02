@@ -47,6 +47,15 @@ export default function Page() {
                 />
               </div>
               <div>Fixed header table</div>
+              <div className="">
+                <table>
+                  <thead>
+                    <tr>
+                      <th></th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
             </div>
           </div>
         </SidebarInset>
