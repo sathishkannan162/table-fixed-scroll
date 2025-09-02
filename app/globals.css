@@ -121,7 +121,8 @@
   }
 }
 
-/* @layer components {
+/* utility for making table elements to become div */
+@layer components {
   .block-table {
     table,
     thead,
@@ -131,17 +132,5 @@
     td {
       display: block;
     }
-  }
-} */
-
-/* utility for making table elements to become div */
-@utility block-table {
-  table,
-  thead,
-  tbody,
-  tr,
-  th,
-  td {
-    display: block;
   }
 }
