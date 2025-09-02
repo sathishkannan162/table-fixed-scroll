@@ -3,9 +3,30 @@ import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { dummyTableData } from "@/lib/data/dummyTableData";
 import { cn } from "@/lib/utils";
+import { useEffect, useRef } from "react";
 
 export function FixedTable() {
   const { open } = useSidebar();
+  const headerRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (headerRef.current && tableRef.current) {
+        headerRef.current.scrollLeft = tableRef.current.scrollLeft;
+      }
+    };
+
+    if (tableRef.current) {
+      tableRef.current.addEventListener("scroll", handleScroll);
+    }
+
+    return () => {
+      if (tableRef.current) {
+        tableRef.current.removeEventListener("scroll", handleScroll);
+      }
+    };
+  }, []);
   return (
     <div
       className={cn(
@@ -27,26 +48,29 @@ export function FixedTable() {
       <div className="h-20"></div>
 
       {/*Fixed Header */}
-      <div className="sticky z-20 top-[92px] font-bold overflow-x-auto w-full no-scroll">
+      <div
+        ref={headerRef}
+        className="sticky z-20 top-[92px] font-bold overflow-x-auto w-full no-scroll"
+      >
         <div className="flex">
           {Array.from({ length: 20 }, (_, i) => (
             <div
               key={i}
-              className="border-y first:sticky first:left-0 first:border-r border-gray-300 py-2 bg-gray-50 first:  first:w-[180px] w-[120px] shrink-0 first:text-left text-right"
+              className="border-y first:sticky first:left-0 first:border-r border-gray-300 py-2 bg-gray-50 first:pl-4  first:w-[180px] w-[120px] shrink-0 first:text-left text-right"
             >
               Column {i + 1}
             </div>
           ))}
         </div>
       </div>
-      <div className="overflow-x-auto block-table">
+      <div ref={tableRef} className="overflow-x-auto block-table">
         <table className="bg-white   border-gray-300">
           <thead className="sr-only">
             <tr className="flex">
               {Array.from({ length: 20 }, (_, i) => (
                 <th
                   key={i}
-                  className="border-y first:sticky first:left-0 first:border-r border-gray-300 py-2 bg-gray-50 first:  first:w-[180px] w-[120px] shrink-0 first:text-left text-right"
+                  className="border-y first:sticky first:left-0 first:border-r border-gray-300 py-2 bg-gray-50 first:pl-4  first:w-[180px] w-[120px] shrink-0 first:text-left text-right"
                 >
                   Column {i + 1}
                 </th>
